@@ -30,7 +30,7 @@ The rules of `template-only` and `sample` come first in `template-manifest.yaml`
 
 `pnpm init-site` (`scripts/init-site.mjs`, input `site.yaml`, schema `site.schema.json`, templates in `scripts/init/`) turns a new copy of the template into a site: [getting-started.md](getting-started.md#a-new-site) says what it does. A change to the template must keep it working:
 
-- A file the script rewrites (`src/site.config.ts`, `src/content.config.ts`, `src/styles/tokens.css`, `src/i18n/index.ts`, `AGENTS.md`, `lighthouserc.json`, `package.json`) changes shape: change the script and its templates with it.
+- A file the script rewrites (`src/site.config.ts`, `src/content.config.ts`, `src/styles/tokens.css`, `src/i18n/index.ts`, `AGENTS.md`, `lighthouserc.json`, `package.json`, `ports.json`, `docker-compose.yml`, `docs/local-ports.md`, `docs/getting-started.md`) changes shape: change the script and its templates with it.
 - A new language pack: add it to the `language` list of `site.schema.json` and to `LANGUAGE_NAMES` in the script.
 - A new field of `src/lib/site-settings.ts` that every site needs: add it to `site.schema.json`, `settingsOf` and `scripts/init/sample-site.yaml`.
 - A new path that only makes sense in the template, or sample content: give it the class `template-only` or `sample` before the broad rules.

@@ -5,7 +5,7 @@
   "description": "The input of `pnpm init-site` (scripts/init-site.mjs): everything the init script needs to turn a copy of tl-template-website into one site's repository. Published facts only: no budget, prices, offers or personal data. Template-only: init-site deletes this file with site.yaml.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["name", "domain", "repo", "github_team", "template", "languages", "description", "company", "contact", "collections"],
+  "required": ["name", "domain", "repo", "github_team", "port_block", "template", "languages", "description", "company", "contact", "collections"],
   "properties": {
     "name": {
       "description": "The site's name, shown in the header and in every page title (site.config.ts name).",
@@ -27,6 +27,12 @@
       "description": "The team (without the organisation) that owns the repository, for .github/CODEOWNERS: @<owner>/<github_team>. The devops team is added for the platform's files.",
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "port_block": {
+      "description": "The site's block of local ports, given to it once and never shared: block n owns 20000 + 100n to 20099 + 100n (docs/local-ports.md). 10 is the template's own. init-site writes ports.json and the Compose project from it.",
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 99
     },
     "template": {
       "description": "The template release this repository is made from. init-site writes it to .template-version, where update-from-template reads it.",
