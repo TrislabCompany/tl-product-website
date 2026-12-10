@@ -58,6 +58,8 @@ paths:
   - { path: scripts/write-config.test.mjs, ownership: platform }
   - { path: scripts/version.mjs, ownership: platform }
   - { path: scripts/version.test.mjs, ownership: platform }
+  - { path: scripts/precheck.mjs, ownership: platform }
+  - { path: scripts/precheck.test.mjs, ownership: platform }
   - { path: scripts/status.mjs, ownership: platform }
   - { path: scripts/check-template-manifest.mjs, ownership: platform }
   - { path: scripts/check-template-manifest.test.mjs, ownership: platform }
