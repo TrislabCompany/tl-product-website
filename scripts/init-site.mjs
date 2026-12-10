@@ -8,7 +8,8 @@
 //   2. deletes every path of the manifest class `template-only` or `sample` (template-manifest.yaml);
 //   3. writes src/site.config.ts, src/content.config.ts, src/styles/tokens.css (the brand values), README.md,
 //      the header of AGENTS.md, .github/CODEOWNERS, the package name, lighthouserc.json and .template-version,
-//      and drops the language packs and legal texts of languages the site doesn't have;
+//      and drops the language packs and legal texts of languages the site doesn't have,
+//      and moves ports.json, docker-compose.yml and the docs to the site's block of local ports;
 //   4. removes itself, its templates and site.yaml: they are template-only.
 // After it, `pnpm install` and `pnpm test` pass. site.yaml holds published facts only.
 
@@ -18,6 +19,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parse } from "yaml";
 import { ownershipOf } from "./check-template-manifest.mjs";
+import { moveToBlock, portsFor, readPorts, REPEATED_IN } from "./ports.mjs";
 
 export const LANGUAGE_NAMES = { sl: "Slovenian", en: "English", hr: "Croatian", sr: "Serbian (Latin script)", it: "Italian", de: "German" };
 /** Addresses and files the template already uses: a list of items can't take these ids. */
@@ -303,6 +305,10 @@ export function initSite({ root = resolve(dirname(fileURLToPath(import.meta.url)
     ".template-version": `template: ${manifest.template}\nversion: ${site.template.version}\ncommit: ${site.template.commit}\n`,
   };
   for (const c of collections) writes[`src/content/${c.id}/.gitkeep`] = "";
+  const from = readPorts(root);
+  const to = portsFor(site.port_block);
+  writes["ports.json"] = `${json(to)}\n`;
+  for (const file of REPEATED_IN) writes[file] = moveToBlock(file, writes[file] ?? read(file), from, to, repoName);
 
   // 3. What to delete: the manifest classes template-only and sample, the packs and texts of other languages.
   const files = walk(root);

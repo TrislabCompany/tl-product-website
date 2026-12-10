@@ -102,4 +102,10 @@ paths:
   - { path: eslint.config.js, ownership: shared }
   - { path: tsconfig.json, ownership: shared }
   - { path: package.json, ownership: shared }
+  # The local ports and the site in a container (docs/local-ports.md). Shared, so an update
+  # brings them to an existing site, which then takes its own block (`pnpm ports set`).
+  - { path: ports.json, ownership: shared }
+  - { path: docker-compose.yml, ownership: shared }
+  - { path: Dockerfile, ownership: shared }
+  - { path: .dockerignore, ownership: shared }
   - { path: page-weight.config.json, ownership: shared }

@@ -6,6 +6,8 @@ name: Esempio
 domain: esempio.example
 repo: ExampleOrg/example-website-one-language
 github_team: example-one-language
+# The block of local ports (docs/local-ports.md).
+port_block: 99
 
 template:
   version: v0.4.0

@@ -13,6 +13,11 @@ import { pathToFileURL } from "node:url";
 /** The steps of ci / ci, in the order they run (checks.yml). */
 export const CHECKS = ["template", "types", "lint", "unit", "build", "built", "a11y", "lighthouse"];
 
+// The documents that repeat the local ports: scripts/ports.test.mjs checks them.
+const PORT_DOCS = ["docs/local-ports.md", "docs/getting-started.md", "README.md"];
+// Run Docker on this machine only; the unit tests check their ports.
+const LOCAL_ONLY = ["docker-compose.yml", "Dockerfile", ".dockerignore"];
+
 // Files that change neither the site nor a check.
 const NOTHING = [
   /^docs\//,
@@ -50,6 +55,7 @@ export function checksFor(file, { prefixed = true } = {}) {
   if (content) return { checks: ["types", "build", "built", "a11y", "lighthouse"], pages: pagesOf(...content.slice(1), prefixed) };
   // The agent files and the template's own manifest: only the manifest check reads them.
   if (file === "AGENTS.md" || file === "template-manifest.yaml" || /^\.(agents|claude)\//.test(file)) return { checks: ["template"] };
+  if (PORT_DOCS.includes(file) || LOCAL_ONLY.includes(file)) return { checks: ["unit"] };
   if (NOTHING.some((r) => r.test(file))) return { checks: [] };
   if (SITE.test(file) || SITE_FILES.includes(file)) return { checks: CHECKS };
   if (file === "eslint.config.js") return { checks: ["lint"] };

@@ -6,6 +6,8 @@ name: Example Site
 domain: example.com
 repo: ExampleOrg/example-website-corporate-site
 github_team: example-corporate-site
+# The block of local ports (docs/local-ports.md).
+port_block: 98
 
 # Written to .template-version. In CI the version is whatever is being tested.
 template:

@@ -9,7 +9,7 @@ Every commit pushed to a PR, and every push to `main`, runs the required check `
 | Lighthouse CI | **GitHub only** | Lighthouse scores and Core Web Vitals |
 | Markdown lint | **GitHub only**, on a PR | markdownlint-cli2 on the Markdown files the PR adds or changes, except the content pages in `src/content/`, which `astro check` reads. The rules are tl-platform app-ci's, or the repository's own `.markdownlint-cli2.jsonc` |
 
-Both checks run once `dist/` is built, even if the other one fails, so one CI run reports everything. `scripts/quality.mjs` runs both of them. It copies `dist/` to `.quality/site`, sets the copy up as production with `scripts/write-config.mjs` (`/config.json`, no environment badge), and serves it with `wrangler pages dev` on port 8788. So `public/_headers` applies, the Content-Security-Policy among them, as on Cloudflare Pages.
+Both checks run once `dist/` is built, even if the other one fails, so one CI run reports everything. `scripts/quality.mjs` runs both of them. It copies `dist/` to `.quality/site`, sets the copy up as production with `scripts/write-config.mjs` (`/config.json`, no environment badge), and serves it with `wrangler pages dev` on the `app` port of `ports.json` ([local-ports.md](local-ports.md)); stop `docker compose` first, or set `QUALITY_PORT`. So `public/_headers` applies, the Content-Security-Policy among them, as on Cloudflare Pages.
 
 ## What runs for a PR
 
@@ -17,7 +17,8 @@ The full run takes about 7 minutes, most of it pa11y and Lighthouse. So on a PR,
 
 | The PR changes | What runs |
 | --- | --- |
-| Only `docs/`, `*.md` in the root, `renovate.json`, the deploy and release workflows, `template-update` | Nothing but the Markdown lint |
+| `docs/local-ports.md`, `docs/getting-started.md`, `README.md`, `docker-compose.yml`, `Dockerfile` | The unit tests, which check the ports they name |
+| Only other `docs/` and `*.md` in the root, `renovate.json`, the deploy and release workflows, `template-update` | Nothing but the Markdown lint |
 | A content page, `src/content/<collection>/<language>/<page>.md` | `astro check`, the build, the checks on the built site, then pa11y and Lighthouse **only on the pages it shows on**: its own, the list of its collection, the home page and the sitemap page of that language |
 | Anything else in `src/` or `public/`, `astro.config.mjs`, `package.json`, `pnpm-lock.yaml`, `tsconfig.json` | Everything, on every page |
 | A script in `scripts/` | Lint and the unit tests, and the check the script implements (the built-site checks, pa11y, Lighthouse) |
@@ -68,7 +69,7 @@ pnpm test:a11y   # pa11y-ci on every page
 
 You need Chrome (or Edge) installed. The script finds it in the usual places, or you can set `CHROME_PATH`. Puppeteer doesn't download a browser.
 
-Lighthouse doesn't run locally: `node scripts/quality.mjs lighthouse` stops with a note. To look into a Lighthouse failure on your machine, use the reports from CI (below), or Chrome DevTools → Lighthouse on `pnpm exec wrangler pages dev dist`. As a last resort, `LHCI_LOCAL=1 node scripts/quality.mjs lighthouse` runs it here, but the numbers won't match the runner's.
+Lighthouse doesn't run locally: `node scripts/quality.mjs lighthouse` stops with a note. To look into a Lighthouse failure on your machine, use the reports from CI (below), or Chrome DevTools → Lighthouse on `pnpm pages`. As a last resort, `LHCI_LOCAL=1 node scripts/quality.mjs lighthouse` runs it here, but the numbers won't match the runner's.
 
 ## Read a failure
 

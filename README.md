@@ -66,6 +66,7 @@ Renovate proposes updates every Monday, and Dependabot raises security fixes as 
 | --- | --- |
 | `src/site.config.ts` | The site's facts: languages, company, contact, lists of items, legal pages, structured data, `security.txt` |
 | `src/` | The site: `pages/[...lang]/`, `layouts/`, `components/`, `content/<collection>/<language>/`, `i18n/`, `lib/` and `styles/` |
+| `ports.json`, `docker-compose.yml`, `Dockerfile` | The local ports, and the site in a container as Cloudflare Pages serves it ([local-ports.md](docs/local-ports.md)) |
 | `public/` | Files copied as they are: the favicon and `_headers`, the security headers and caching |
 | `scripts/`, `page-weight.config.json` | The checks `pnpm test` runs, the accessibility and Lighthouse checks, the page-weight limits, and the scripts the workflows use: `write-config.mjs`, `version.mjs`, `status.mjs` |
 | `.github/` | The workflows (ci, deploy, release, promote), the setup action, the PR template and the code owners |
@@ -78,13 +79,14 @@ Renovate proposes updates every Monday, and Dependabot raises security fixes as 
 
 0. **A new site is initialised, not edited by hand:** see [docs/getting-started.md](docs/getting-started.md#a-new-site). The steps below are for a site that exists.
 1. **Set the site's facts:** languages, company, contact, lists of items and legal pages in `src/site.config.ts` ([site-settings.md](docs/site-settings.md)), and the brand in `src/styles/tokens.css`.
-2. **Run it locally:** `pnpm install`, then `pnpm dev`, and open <http://localhost:4321>. Run `pnpm test` and `pnpm test:a11y` before you push. [getting-started.md](docs/getting-started.md) also runs it as Cloudflare Pages serves it.
+2. **Run it locally:** `pnpm install`, then `pnpm dev`, and open <http://localhost:21006>. Run `pnpm test` and `pnpm test:a11y` before you push. `docker compose up -d --build` runs it as Cloudflare Pages serves it, on <http://localhost:21000> ([local-ports.md](docs/local-ports.md)).
 3. **Open your first PR:** change a page in `src/pages/[...lang]/`, push a branch and open a PR. `ci / ci` must pass and a code owner must approve.
 4. **Deploy, release and promote:** a merge to `main` deploys to dev, *Release new version* tags a version and deploys it to staging, and *Promote to production* moves it to production after a reviewer approves. `pnpm status` shows what runs where; [deployment.md](docs/deployment.md) explains how it works. The `release` skill runs the workflows for you.
 
 ## More
 
 - [Getting started](docs/getting-started.md): run the site with the dev server and as Cloudflare Pages serves it, and run the tests.
+- [Local ports](docs/local-ports.md): the site's block of ports and the site in Docker.
 - [Architecture](docs/architecture.md): the build, Cloudflare Pages, the headers and the request path.
 - [Site settings](docs/site-settings.md): languages, lists of items, contact and legal pages, structured data, `security.txt`, the page-weight budget, the brand and the yearly CO₂ estimate.
 - [Visit counts](docs/analytics.md): the opt-in Plausible or Cloudflare Web Analytics, what each counts and what the site must add.

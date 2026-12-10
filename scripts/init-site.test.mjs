@@ -6,6 +6,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { contrast, InitError, initSite, lighthouseUrls, patchAgents, patchI18n, patchTokens, readTokens, schemaErrors, semanticErrors, brandOf } from "./init-site.mjs";
+import { problems, repoFiles } from "./ports.mjs";
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const schema = JSON.parse(readFileSync(join(repo, "site.schema.json"), "utf8"));
@@ -231,4 +232,19 @@ test("the sample class holds the sample list", () => {
   const manifest = parse(readFileSync(join(repo, "template-manifest.yaml"), "utf8"));
   const samples = manifest.paths.filter((p) => p.ownership === "sample").map((p) => p.path);
   assert.deepEqual(samples, ["src/content/services/**", "src/assets/sample/**"]);
+});
+
+test("init moves every local port to the site's block and names the Compose project after the repository", () => {
+  const site = { ...sample(), port_block: 42 };
+  const { dir, error } = run(site);
+  try {
+    assert.equal(error, undefined);
+    const packageName = JSON.parse(read(dir, "package.json")).name;
+    assert.equal(JSON.parse(read(dir, "ports.json")).ports.app, 24200);
+    assert.match(read(dir, "docker-compose.yml"), new RegExp(`^name: ${packageName}$`, "m"));
+    assert.match(read(dir, "README.md"), /localhost:24206/);
+    assert.deepEqual(problems({ files: repoFiles(dir), packageName }), []);
+  } finally {
+    cleanup(dir);
+  }
 });
