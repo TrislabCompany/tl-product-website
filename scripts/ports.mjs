@@ -17,6 +17,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const OFFSETS = { app: 0, app_dev: 6, app_preview: 8, inspector: 21 };
 /** The blocks a website may take; 10 is the template's own. */
 export const BLOCKS = { first: 10, last: 99 };
+const TEMPLATE_NAME = "tl-template-website";
 
 /** The files that repeat the ports or the project name, which `set` rewrites. */
 export const REPEATED_IN = ["docker-compose.yml", "docs/local-ports.md", "docs/getting-started.md", "README.md"];
@@ -45,6 +46,13 @@ export function moveToBlock(file, text, from, to, name) {
     .replace(/^(\*\*Block:\*\* )\d+/m, `$1${to.block}`);
   if (file === "docker-compose.yml") out = out.replace(/^name:.*$/m, `name: ${name}`);
   return out;
+}
+
+/** A site still named like the template would share the template's Compose project. */
+export function assertOwnName(block, name) {
+  if (block !== BLOCKS.first && name === TEMPLATE_NAME) {
+    throw new Error(`ports: package.json still has the name "${TEMPLATE_NAME}". Set "name" to this repository's name first.`);
+  }
 }
 
 /** The arguments of `wrangler` that serve `dir` as Cloudflare Pages does. */
@@ -76,7 +84,8 @@ export function repoFiles(root = ROOT, dir = root, out = {}) {
 const FIXED_PORT = [
   /(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1?\]):(\d+)/g,
   /--(?:inspector-)?port[= ]+(\d+)/g,
-  /port["']?\s*(?:\?\?|\|\||[:=])\s*["']?(\d{3,5})/gi,
+  // `port`, `PORT`, `_PORT` or `serverPort`, never the end of a word such as "report" or "Support".
+  /(?:(?<![A-Za-z])(?:port|Port|PORT)|(?<=[a-z0-9])Port)["']?\s*(?:\?\?|\|\||[:=])\s*["']?(\d{3,5})/g,
 ];
 
 /** Everything that disagrees with ports.json, one line each. `packageName` is the repository's name. */
@@ -130,6 +139,7 @@ function set(block) {
   const from = readPorts();
   const to = portsFor(block);
   const { name } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+  assertOwnName(block, name);
   writeFileSync(join(ROOT, "ports.json"), `${JSON.stringify(to, null, 2)}\n`);
   for (const file of REPEATED_IN) {
     const path = join(ROOT, file);

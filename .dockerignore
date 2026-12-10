@@ -5,6 +5,7 @@ dist
 .quality
 .wrangler
 .lighthouseci
-.env
-.env.*
+**/.env
+**/.env.*
+**/.dev.vars*
 **/*.log

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { moveToBlock, pagesArgs, portsFor, problems, readPorts, REPEATED_IN, repoFiles } from "./ports.mjs";
+import { assertOwnName, moveToBlock, pagesArgs, portsFor, problems, readPorts, REPEATED_IN, repoFiles } from "./ports.mjs";
 
 const packageName = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).name;
 
@@ -43,6 +43,19 @@ test("a port that is not in ports.json is named with its file and line", () => {
   assert.equal(found.length, 5);
   assert.match(found[0], /^docs\/x\.md:1: port 4321/);
   assert.match(found[4], /pnpm pages/);
+});
+
+test("the word port is found on its own and in camelCase, not at the end of another word", () => {
+  for (const line of ["port: 3000", "PORT=3000", "APP_PORT = 3000", "serverPort: 3000", '"Port": 3000']) {
+    assert.equal(check({ "docs/x.md": line }).length, 1, line);
+  }
+  assert.deepEqual(check({ "docs/x.md": "report: 2025\nSupport: 080 1234\nexport: 100\nREPORT: 2025" }), []);
+});
+
+test("a site named like the template can't take a block of its own", () => {
+  assert.throws(() => assertOwnName(11, "tl-template-website"), /package\.json/);
+  assert.doesNotThrow(() => assertOwnName(10, "tl-template-website"));
+  assert.doesNotThrow(() => assertOwnName(11, "example-website"));
 });
 
 test("ports.json, the Compose project and the published ports must agree", () => {
