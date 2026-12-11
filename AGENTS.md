@@ -8,7 +8,7 @@ This file is the guide for every AI coding tool (Claude Code, Cursor, Codex, …
 
 The same block starts the `AGENTS.md` of every Trislab repository, so an agent in any of them knows where a change belongs.
 
-- **For:** one content site made from `tl-template-website`, or the template itself, which every site is copied from.
+- **For:** one content site made from `tl-product-website`, or the template itself, which every site is copied from.
 - **Contains:**
   - the Astro site, its content and settings;
   - the checks in `scripts/`;
@@ -21,7 +21,7 @@ The same block starts the `AGENTS.md` of every Trislab repository, so an agent i
   - personal data, client contracts or prices.
 - **A change goes elsewhere when it is:**
   - a hostname, DNS record, Access rule, the Pages project or a new repository: `tl-cloud-infrastructure`;
-  - a change every site needs: `tl-template-website`, then a template release and an `update-from-template` PR in each site;
+  - a change every site needs: `tl-product-website`, then a template release and an `update-from-template` PR in each site;
   - the site's plan, intake or brief: `tl-product-ideas` (private), which writes `docs/brief.md`.
 - **Released as:** in a site, a tag `vX.Y.Z`, made by *Release new version*. The template itself is released only with its `release-template` skill, which a site does not have.
 - **Skills:** `.agents/skills/`, listed under [Skills](#skills).

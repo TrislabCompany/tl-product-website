@@ -15,8 +15,8 @@ const site: SiteSettings<Lang> = {
   url: "https://www.example.com",
   name: "Website template",
   description: {
-    en: "A sample site built from tl-template-website.",
-    sl: "Vzorčna stran, zgrajena iz tl-template-website.",
+    en: "A sample site built from tl-product-website.",
+    sl: "Vzorčna stran, zgrajena iz tl-product-website.",
   },
   languages,
   defaultLanguage: "en",
