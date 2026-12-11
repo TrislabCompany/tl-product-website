@@ -65,3 +65,4 @@ The `release-template` skill does these steps:
 | `v0.4.0` | no | nothing new | [template-v0.4.0.md](upgrading/template-v0.4.0.md) |
 | `v0.5.0` | no | nothing new | [template-v0.5.0.md](upgrading/template-v0.5.0.md) |
 | `v0.6.0` | yes (the release App's variable and secret for `template-update`; hand upgrade steps) | Node.js 22.23.4 locally, a port block per site, `app-workflows >= v0.6.0` | [template-v0.6.0.md](upgrading/template-v0.6.0.md) |
+| `v0.6.1` | no | nothing new | [template-v0.6.1.md](upgrading/template-v0.6.1.md) |
