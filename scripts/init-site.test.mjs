@@ -114,6 +114,10 @@ test("language packs: the imports and the map follow the languages, en stays", (
   assert.match(out, /= \{ en, sl, de \};/);
 });
 
+test("AGENTS.md: no template release tag, since every site gets this file", () => {
+  assert.doesNotMatch(read(repo, "AGENTS.md"), /template-website\/v/);
+});
+
 test("AGENTS.md: the header is replaced, the rest stays", () => {
   const out = patchAgents(read(repo, "AGENTS.md"), "# site\n\n> a site\n\n");
   assert.match(out, /^# site\n\n> a site\n\nThis file is the guide/);

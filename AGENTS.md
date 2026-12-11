@@ -23,9 +23,7 @@ The same block starts the `AGENTS.md` of every Trislab repository, so an agent i
   - a hostname, DNS record, Access rule, the Pages project or a new repository: `tl-cloud-infrastructure`;
   - a change every site needs: `tl-template-website`, then a template release and an `update-from-template` PR in each site;
   - the site's plan, intake or brief: `tl-product-ideas` (private), which writes `docs/brief.md`.
-- **Released as:**
-  - a site: a tag `vX.Y.Z`, made by *Release new version*;
-  - the template: `template-website/vX.Y.Z`.
+- **Released as:** in a site, a tag `vX.Y.Z`, made by *Release new version*. The template itself is released only with its `release-template` skill, which a site does not have.
 - **Skills:** `.agents/skills/`, listed under [Skills](#skills).
 - **Scripts:**
   - The `pnpm` commands in `package.json`: `pnpm test`, `pnpm test:a11y`, `pnpm status` and `pnpm co2`, plus `pnpm init-site` once, in the template. The scripts they run are in `scripts/`.
