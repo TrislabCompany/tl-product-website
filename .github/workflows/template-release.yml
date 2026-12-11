@@ -34,7 +34,7 @@ jobs:
   publish:
     # Only in the template: a copy that init-site has not run on still has this file.
     if: >-
-      github.repository == 'TrislabCompany/tl-template-website' &&
+      github.repository == 'TrislabCompany/tl-product-website' &&
       (github.event_name == 'workflow_dispatch' ||
       (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest

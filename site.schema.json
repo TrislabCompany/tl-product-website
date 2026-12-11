@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "site.schema.json",
   "title": "site.yaml",
-  "description": "The input of `pnpm init-site` (scripts/init-site.mjs): everything the init script needs to turn a copy of tl-template-website into one site's repository. Published facts only: no budget, prices, offers or personal data. Template-only: init-site deletes this file with site.yaml.",
+  "description": "The input of `pnpm init-site` (scripts/init-site.mjs): everything the init script needs to turn a copy of tl-product-website into one site's repository. Published facts only: no budget, prices, offers or personal data. Template-only: init-site deletes this file with site.yaml.",
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "domain", "repo", "github_team", "port_block", "template", "languages", "description", "company", "contact", "collections"],
