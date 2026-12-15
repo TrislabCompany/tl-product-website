@@ -53,6 +53,7 @@ paths:
   - { path: CLAUDE.md, ownership: platform }
   - { path: LICENSE, ownership: platform }
   - { path: .claude/settings.json, ownership: platform }
+  - { path: .claude/hooks/**, ownership: platform }
   - { path: renovate.json, ownership: platform }
   - { path: scripts/write-config.mjs, ownership: platform }
   - { path: scripts/write-config.test.mjs, ownership: platform }
