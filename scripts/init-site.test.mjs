@@ -134,7 +134,7 @@ test("init: deletes template-only and sample paths, writes the site's files", ()
   const { dir, plan, error } = run(sample());
   try {
     assert.equal(error, undefined);
-    for (const gone of ["site.yaml", "site.schema.json", "scripts/init-site.mjs", "scripts/init-site.test.mjs", "scripts/init", "template-manifest.yaml", "docs/template-releases.md", "src/content/services/en", ".agents/skills/release-template", ".github/workflows/template-release.yml", ".github/workflows/template-init.yml", "src/i18n/ui/hr.ts", "src/i18n/ui/it.ts", "src/i18n/ui/sr.ts"]) {
+    for (const gone of ["site.yaml", "site.schema.json", "scripts/init-site.mjs", "scripts/init-site.test.mjs", "scripts/init", "template-manifest.yaml", "docs/template-releases.md", "src/content/services/en", ".github/workflows/release-please.yml", "release-please-config.json", ".github/workflows/template-init.yml", "src/i18n/ui/hr.ts", "src/i18n/ui/it.ts", "src/i18n/ui/sr.ts"]) {
       assert.ok(!existsSync(join(dir, gone)), `${gone} should be deleted`);
     }
     assert.deepEqual(readdirSync(join(dir, "docs/upgrading")), ["README.md"]);
