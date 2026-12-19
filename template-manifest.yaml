@@ -18,7 +18,6 @@ template: template-website
 skills:
   release: platform
   update-from-template: platform
-  release-template: template-only
 
 paths:
   # Maintaining the template itself
@@ -29,11 +28,13 @@ paths:
   - { path: scripts/init-site.mjs, ownership: template-only }
   - { path: scripts/init-site.test.mjs, ownership: template-only }
   - { path: scripts/init/**, ownership: template-only }
-  - { path: .agents/skills/release-template/**, ownership: template-only }
-  - { path: .claude/skills/release-template/**, ownership: template-only }
   - { path: docs/template-releases.md, ownership: template-only }
   - { path: docs/upgrading/template-*.md, ownership: template-only }
-  - { path: .github/workflows/template-release.yml, ownership: template-only }
+  - { path: .github/workflows/release-please.yml, ownership: template-only }
+  - { path: release-please-config.json, ownership: template-only }
+  - { path: .release-please-manifest.json, ownership: template-only }
+  - { path: version.txt, ownership: template-only }
+  - { path: CHANGELOG.md, ownership: template-only }
   - { path: .github/workflows/template-init.yml, ownership: template-only }
 
   # The sample content: it makes the template a working site, and is deleted at init.

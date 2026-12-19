@@ -99,7 +99,7 @@ Renovate proposes updates every Monday, and Dependabot raises security fixes as 
 
 ## Maintaining the template
 
-The template is released as `template-website/vX.Y.Z`, never `v*`. Every path has an ownership in `template-manifest.yaml`, which `pnpm test` checks. The `release-template` skill prepares a release; [docs/template-releases.md](docs/template-releases.md) has the rules and the list of releases. Both stay in the template and never reach a product repository.
+The template is released as `template-website/vX.Y.Z`, never `v*`. Every path has an ownership in `template-manifest.yaml`, which `pnpm test` checks. release-please prepares a release; [docs/template-releases.md](docs/template-releases.md) has the rules and the list of releases. Both stay in the template and never reach a product repository.
 
 ## Licence
 

@@ -23,7 +23,7 @@ The same block starts the `AGENTS.md` of every Trislab repository, so an agent i
   - a hostname, DNS record, Access rule, the Pages project or a new repository: `tl-cloud-infrastructure`;
   - a change every site needs: `tl-product-website`, then a template release and an `update-from-template` PR in each site;
   - the site's plan, intake or brief: `tl-product-ideas` (private), which writes `docs/brief.md`.
-- **Released as:** in a site, a tag `vX.Y.Z`, made by *Release new version*. The template itself is released only with its `release-template` skill, which a site does not have.
+- **Released as:** in a site, a tag `vX.Y.Z`, made by *Release new version*. The template itself is released by release-please ([docs/template-releases.md](docs/template-releases.md#releasing)), which a site does not have.
 - **Skills:** `.agents/skills/`, listed under [Skills](#skills).
 - **Scripts:**
   - The `pnpm` commands in `package.json`: `pnpm test`, `pnpm test:a11y`, `pnpm status` and `pnpm co2`, plus `pnpm init-site` once, in the template. The scripts they run are in `scripts/`.
@@ -117,7 +117,7 @@ The rules for writing code are in `.claude/rules/`. Each has `paths:` front matt
 
 Skills live only in `.agents/skills/<name>/SKILL.md`. When a task matches a skill, read that file and follow it. Claude Code finds skills only in `.claude/skills/`, so each skill also has a pointer `.claude/skills/<name>/SKILL.md`: the same front matter, and a body that sends the agent to the real file. Add one with every new skill; `pnpm test` fails without it.
 
-A skill command or parameter (such as `release-template prepare`) is described in `docs/` too: what you type, what it checks, what it changes and whether it asks first. `SKILL.md` alone is not enough; change the docs in the same PR as the command.
+A skill command or parameter (such as an `update-from-template` command) is described in `docs/` too: what you type, what it checks, what it changes and whether it asks first. `SKILL.md` alone is not enough; change the docs in the same PR as the command.
 
 ### Template skills
 
