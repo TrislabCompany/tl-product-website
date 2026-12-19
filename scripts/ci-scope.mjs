@@ -25,7 +25,7 @@ const NOTHING = [
   /^\.(editorconfig|gitattributes|gitignore)$/,
   /^renovate\.json$/,
   /^\.github\/CODEOWNERS$/,
-  /^\.github\/workflows\/(deploy-dev|deploy-staging|promote|release|pages-deploy|template-update)\.yml$/,
+  /^\.github\/workflows\/(deploy-dev|deploy-staging|promote|release|pages-deploy)\.yml$/,
 ];
 
 const SITE = /^(src|public)\//;
