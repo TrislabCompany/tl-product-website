@@ -2,7 +2,7 @@
 
 A site starts without a form, and a site without a form is unaffected by anything on this page: no script, no header, no request to another site. This page is for the site that adds one.
 
-A form needs somewhere to send its data and a way to keep out bots. The template builds neither. The place is the shared Trislab form endpoint (decision D-14 of the product-ideas repository; not built yet). The way is [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/), a challenge that sets no tracking cookie. `src/components/forms/Turnstile.astro` puts its widget in a form.
+A form needs somewhere to send its data and a way to keep out bots. The template builds neither. The place is the shared Trislab form endpoint (decision ADR-025 of the product-ideas repository; not built yet). The way is [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/), a challenge that sets no tracking cookie. `src/components/forms/Turnstile.astro` puts its widget in a form.
 
 ## 1. The component
 

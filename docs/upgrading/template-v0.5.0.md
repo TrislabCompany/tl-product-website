@@ -1,6 +1,6 @@
 # template-website v0.5.0
 
-Search engines and sharing: the head tags of every page move into a `shared` component, `src/components/seo/`, so later SEO fixes reach every site by a merge instead of a hand edit. A site can set a share image, an item can set a search title, a share image and `noindex`, the sitemap gets `x-default` and leaves out pages marked noindex, and `pnpm test` checks the sitemap. Also cookieless visit counts with Plausible, off unless a site sets `analytics` (D-21), and a site's own `public/_redirects` is kept when the build adds the redirect from `/`.
+Search engines and sharing: the head tags of every page move into a `shared` component, `src/components/seo/`, so later SEO fixes reach every site by a merge instead of a hand edit. A site can set a share image, an item can set a search title, a share image and `noindex`, the sitemap gets `x-default` and leaves out pages marked noindex, and `pnpm test` checks the sitemap. Also cookieless visit counts with Plausible, off unless a site sets `analytics` (ADR-027), and a site's own `public/_redirects` is kept when the build adds the redirect from `/`.
 
 How it works: [search-engines.md](../search-engines.md) and [analytics.md](../analytics.md).
 

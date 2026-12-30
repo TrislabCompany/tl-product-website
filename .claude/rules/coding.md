@@ -28,4 +28,4 @@ The site ships no JavaScript by default, and the legal pages say so (`check-clai
 
 ## Errors and logging
 
-There is no server code: the site is static files. So there is nothing to log in `src/`, and `console.*` there fails lint. A build-time problem (a missing setting, a bad entry) throws an `Error` that names the file and the field, so the build stops with the fix in the message. Form handling (D-14) is the shared Trislab form endpoint, which follows the platform's logging contract.
+There is no server code: the site is static files. So there is nothing to log in `src/`, and `console.*` there fails lint. A build-time problem (a missing setting, a bad entry) throws an `Error` that names the file and the field, so the build stops with the fix in the message. Form handling (ADR-025) is the shared Trislab form endpoint, which follows the platform's logging contract.

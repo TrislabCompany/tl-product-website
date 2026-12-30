@@ -1,4 +1,4 @@
-"""PreToolUse hook for builder sessions (D-49, docs/v2/factory-lanes.md section 4.5). Copy the entry from
+"""PreToolUse hook for builder sessions (ADR-033, docs/v2/factory-lanes.md section 4.5). Copy the entry from
 docs/v2/hooks-template.md into a repository's .claude/settings.json. Reads the tool call as JSON on stdin; exit 2
 with a message on stderr refuses it.
 
