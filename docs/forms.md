@@ -2,7 +2,7 @@
 
 A site starts without a form, and a site without a form is unaffected by anything on this page: no script, no header, no request to another site. This page is for the site that adds one.
 
-A form needs somewhere to send its data and a way to keep out bots. The template builds neither. The place is the shared Trislab form endpoint (decision D-14 of the product-ideas repository; not built yet). The way is [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/), a challenge that sets no tracking cookie. `src/components/forms/Turnstile.astro` puts its widget in a form.
+A form needs somewhere to send its data and a way to keep out bots. The template builds neither. The place is the shared Trislab form endpoint (decision ADR-025 of the product-ideas repository; not built yet). The way is [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/), a challenge that sets no tracking cookie. `src/components/forms/Turnstile.astro` puts its widget in a form.
 
 ## 1. The component
 
@@ -36,7 +36,7 @@ With a key it renders `<div class="cf-turnstile" data-sitekey="...">` and `<scri
 
 The default Content-Security-Policy in `public/_headers` allows nothing from another site, so Turnstile is blocked until the form page's own rule allows it. The rule is for **the form page's path only**, so that no other page may load anything from Cloudflare. For example, for `/en/contact`:
 
-```
+```text
 /en/contact
   Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 ```
